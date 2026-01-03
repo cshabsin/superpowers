@@ -1,30 +1,38 @@
 # Superpowers for Gemini
 
-Superpowers provides a set of skills and workflows for Gemini agents.
+Superpowers provides a set of skills and workflows for Gemini agents, implemented as a Gemini CLI extension.
 
 ## Installation
 
-1. Ensure you have the `.gemini` directory and its contents in your project root.
-2. In your initial prompt or system instructions, include the following command to bootstrap the skills:
+You can install this extension directly from the source code.
 
-   ```bash
-   node .gemini/lib/skills-cli.js bootstrap
-   ```
-
-   The output of this command contains the core "using-superpowers" skill and instructions on how to access other skills.
+1.  Navigate to the root of the `superpowers` repository.
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+3.  Install the extension using the Gemini CLI:
+    ```bash
+    gemini extensions install .
+    ```
 
 ## Usage
 
-Once bootstrapped, the agent will follow the instructions to:
-- List available skills using `node .gemini/lib/skills-cli.js list`.
-- Load specific skills using `node .gemini/lib/skills-cli.js load <skill-name>`.
+Once installed, the extension provides:
+
+1.  **Automatic Context**: The "using-superpowers" skill is automatically loaded into your context via `GEMINI.md`.
+2.  **Tools**:
+    - `list_skills`: Lists all available skills.
+    - `load_skill`: Loads the content of a specific skill.
 
 ## Directory Structure
 
-- `.gemini/lib/skills-cli.js`: The CLI tool for managing skills.
-- `.gemini/skills/`: Directory for project-specific skills.
+- `.gemini/server.js`: The MCP server implementing the skills logic.
+- `.gemini/GEMINI.md`: The context file injected into Gemini sessions.
+- `gemini-extension.json`: The extension manifest.
 - `skills/`: The core Superpowers skills library.
 
-## Tool Mapping
+## Customization
 
-The bootstrap process automatically informs the agent how to map Superpowers tools (like `TodoWrite`, `Skill`) to Gemini's native tools (`write_file`, `run_shell_command`).
+- **Project Skills:** Place project-specific skills in `.gemini/skills/`.
+- **Personal Skills:** Place global skills in `~/.config/superpowers/skills/`.

@@ -1,0 +1,13 @@
+{
+  "name": "superpowers-gemini",
+  "version": "1.0.0",
+  "description": "Superpowers extension for Gemini CLI",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'No build step needed for JS'",
+    "start": "node .gemini/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.6.0"
+  }
+}

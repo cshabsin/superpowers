@@ -1,0 +1,11 @@
+{
+  "name": "superpowers",
+  "version": "1.0.0",
+  "mcpServers": {
+    "superpowers": {
+      "command": "node",
+      "args": ["${extensionPath}/.gemini/server.js"]
+    }
+  },
+  "contextFileName": ".gemini/GEMINI.md"
+}
