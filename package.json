@@ -1,4 +1,5 @@
 {
+  "//": "This package.json is at the root to ensure compatibility with 'gemini extensions install'.",
   "name": "superpowers-gemini",
   "version": "1.0.0",
   "description": "Superpowers extension for Gemini CLI",
